@@ -507,6 +507,56 @@
             font-size: 1.5rem;
         }
 
+        /* 支付方式选择 */
+        .payment-methods {
+            margin: 2rem 0;
+        }
+
+        .payment-methods h3 {
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .payment-options {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .payment-option {
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .payment-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .payment-option.selected {
+            border-color: var(--accent-gold);
+            background: #FFF9E6;
+        }
+
+        .payment-icon {
+            font-size: 2rem;
+        }
+
+        .payment-option span {
+            color: var(--dark-brown);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
         /* 页脚 */
         footer {
             background-color: var(--dark-brown);
@@ -845,7 +895,20 @@
                     <span>赠送咖啡豆</span>
                 </div>
             </div>
-            <button class="cta-btn">立即购买</button>
+            <div class="payment-methods">
+                <h3>选择支付方式</h3>
+                <div class="payment-options">
+                    <div class="payment-option selected" onclick="selectPayment('wechat', this)">
+                        <span class="payment-icon">💚</span>
+                        <span>微信支付</span>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('alipay', this)">
+                        <span class="payment-icon">💙</span>
+                        <span>支付宝</span>
+                    </div>
+                </div>
+            </div>
+            <button class="cta-btn" onclick="processPurchase()">立即购买</button>
         </div>
     </section>
 
@@ -872,6 +935,30 @@
             document.getElementById('purchase').scrollIntoView({
                 behavior: 'smooth'
             });
+        }
+
+        // 当前选择的支付方式
+        let selectedPaymentMethod = 'wechat';
+
+        // 选择支付方式
+        function selectPayment(method, element) {
+            // 移除所有选项的选中状态
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+
+            // 添加当前选项的选中状态
+            element.classList.add('selected');
+
+            // 更新选择的支付方式
+            selectedPaymentMethod = method;
+        }
+
+        // 处理购买
+        function processPurchase() {
+            const paymentName = selectedPaymentMethod === 'wechat' ? '微信支付' : '支付宝';
+            alert(`您选择了${paymentName}\n\n即将跳转到支付页面...\n商品：智能咖啡机 Pro\n金额：¥2,999`);
+            // 这里可以添加实际的支付跳转逻辑
         }
 
         // 监听滚动事件
