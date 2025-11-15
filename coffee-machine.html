@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能咖啡机 Pro - 专业级咖啡体验</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-brown: #1565C0;
+            --light-brown: #42A5F5;
+            --cream: #E3F2FD;
+            --light-cream: #F5F9FF;
+            --dark-brown: #0D47A1;
+            --accent-gold: #FFB300;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--light-cream);
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background-color: var(--primary-brown);
+            color: var(--cream);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+        }
+
+        .nav-btn {
+            background-color: var(--accent-gold);
+            color: var(--dark-brown);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+        }
+
+        /* 主展示区 */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-brown) 0%, var(--light-brown) 100%);
+            color: var(--cream);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--cream);
+        }
+
+        .price {
+            font-size: 4rem;
+            color: var(--accent-gold);
+            font-weight: bold;
+            margin: 2rem 0;
+            text-shadow: 0 2px 10px rgba(255, 179, 0, 0.3);
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        .price .original {
+            text-decoration: line-through;
+            font-size: 2rem;
+            color: #ccc;
+            margin-left: 1rem;
+            opacity: 0.7;
+        }
+
+        .cta-btn {
+            background-color: var(--accent-gold);
+            color: var(--dark-brown);
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .product-image {
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .product-image img {
+            width: 100%;
+            max-width: 500px;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.3));
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* 功能特点区 */
+        .features {
+            padding: 4rem 2rem;
+            background-color: var(--light-cream);
+        }
+
+        .features .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-brown);
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(93, 64, 55, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--primary-brown);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #666;
+        }
+
+        /* 详细介绍区 */
+        .details {
+            padding: 4rem 2rem;
+            background-color: var(--cream);
+        }
+
+        .details .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .detail-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .detail-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .detail-item:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .detail-content h3 {
+            color: var(--primary-brown);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-content p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .detail-image {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .detail-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .placeholder-img {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--light-brown), var(--primary-brown));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        /* 客户评价区 */
+        .reviews {
+            padding: 4rem 2rem;
+            background-color: var(--light-cream);
+        }
+
+        .reviews .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .review-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-brown), var(--light-brown));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+
+        .reviewer-info h4 {
+            color: var(--primary-brown);
+            margin-bottom: 0.2rem;
+        }
+
+        .stars {
+            color: var(--accent-gold);
+        }
+
+        .review-text {
+            color: #555;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* 产品对比表格 */
+        .comparison {
+            padding: 4rem 2rem;
+            background-color: var(--cream);
+        }
+
+        .comparison .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .comparison-table thead {
+            background: linear-gradient(135deg, var(--primary-brown), var(--light-brown));
+            color: white;
+        }
+
+        .comparison-table th {
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .comparison-table th.model-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .comparison-table th.featured {
+            background: var(--accent-gold);
+            color: var(--dark-brown);
+            position: relative;
+        }
+
+        .comparison-table th.featured::before {
+            content: "⭐ 推荐";
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: #FF6B6B;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .comparison-table td {
+            padding: 1.2rem;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table td:first-child {
+            font-weight: bold;
+            color: var(--primary-brown);
+            text-align: left;
+            padding-left: 2rem;
+            background-color: #f8f9fa;
+        }
+
+        .comparison-table .featured-col {
+            background-color: #fffbf0;
+        }
+
+        .comparison-table .check {
+            color: #4CAF50;
+            font-size: 1.5rem;
+        }
+
+        .comparison-table .cross {
+            color: #ccc;
+            font-size: 1.5rem;
+        }
+
+        .comparison-table .price-cell {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+        }
+
+        .comparison-table .buy-btn {
+            background-color: var(--primary-brown);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .comparison-table .buy-btn:hover {
+            background-color: var(--dark-brown);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .comparison-table .featured-col .buy-btn {
+            background-color: var(--accent-gold);
+            color: var(--dark-brown);
+            font-size: 1.1rem;
+            padding: 1rem 2.5rem;
+        }
+
+        .comparison-table .featured-col .buy-btn:hover {
+            background-color: #FFA000;
+        }
+
+        /* 购买区 */
+        .purchase {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--primary-brown) 0%, var(--dark-brown) 100%);
+            color: var(--cream);
+            text-align: center;
+        }
+
+        .purchase .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .purchase h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .purchase .price {
+            font-size: 5rem;
+            margin: 2.5rem 0;
+            text-shadow: 0 4px 20px rgba(255, 179, 0, 0.5);
+        }
+
+        .purchase .benefits {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .benefit {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .benefit-icon {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: var(--dark-brown);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .price {
+                font-size: 2.8rem;
+                padding: 1rem;
+            }
+
+            .purchase .price {
+                font-size: 3.5rem;
+            }
+
+            .detail-item {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-item:nth-child(even) {
+                direction: ltr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .purchase .benefits {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .navbar .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 0.8rem 0.5rem;
+            }
+
+            .comparison-table th.model-name {
+                font-size: 1.1rem;
+            }
+
+            .comparison-table td:first-child {
+                padding-left: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .comparison-table .price-cell {
+                font-size: 1.3rem;
+            }
+
+            .comparison-table .buy-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .comparison-table .featured-col .buy-btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* 滚动动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">☕ 智能咖啡机 Pro</div>
+            <button class="nav-btn" onclick="scrollToPurchase()">立即购买</button>
+        </div>
+    </nav>
+
+    <!-- 主展示区 -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>让每个早晨都充满仪式感</h1>
+                <p class="subtitle">智能咖啡机 Pro - 专业级咖啡体验，触手可及</p>
+                <div class="price">
+                    ¥2,999
+                    <span class="original">¥3,999</span>
+                </div>
+                <button class="cta-btn" onclick="scrollToPurchase()">立即抢购</button>
+            </div>
+            <div class="product-image">
+                <img src="照片/9292ddff99261aa43612b6d000e3b84e1748404506.jpg" alt="智能咖啡机 Pro">
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能特点 -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">核心功能</h2>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">⚡</div>
+                    <h3>一键制作</h3>
+                    <p>专业级咖啡，只需轻轻一按，即可享受大师级口感</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🌡️</div>
+                    <h3>智能温控</h3>
+                    <p>精准控温技术，完美萃取每一滴咖啡的醇香</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">⏱️</div>
+                    <h3>15秒快速加热</h3>
+                    <p>快速加热系统，忙碌早晨也能享受现煮咖啡</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🔇</div>
+                    <h3>静音设计</h3>
+                    <p>超静音运行，工作学习两不误，安静享受咖啡时光</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 详细介绍 -->
+    <section class="details">
+        <div class="container">
+            <h2 class="section-title">产品细节</h2>
+            <div class="detail-item fade-in">
+                <div class="detail-content">
+                    <h3>专业级萃取系统</h3>
+                    <p>采用意大利进口萃取系统，19bar高压萃取，完美还原咖啡豆的原始风味。无论是浓缩、美式还是拿铁，都能呈现专业咖啡馆的品质。</p>
+                </div>
+                <div class="detail-image">
+                    <img src="照片/ba29b34913c39eb71ab9bcd9ed5263b11735201415.jpg" alt="专业级萃取系统">
+                </div>
+            </div>
+            <div class="detail-item fade-in">
+                <div class="detail-content">
+                    <h3>智能触控面板</h3>
+                    <p>大屏触控面板，操作简单直观。预设多种咖啡配方，也可根据个人口味自定义调整，让每一杯咖啡都是独一无二的专属定制。</p>
+                </div>
+                <div class="detail-image">
+                    <img src="照片/微信图片_2025-09-16_112516_499.jpg" alt="智能触控面板">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 客户评价 -->
+    <section class="reviews">
+        <div class="container">
+            <h2 class="section-title">客户评价</h2>
+            <div class="reviews-grid">
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">张</div>
+                        <div class="reviewer-info">
+                            <h4>张先生</h4>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"作为一个咖啡爱好者，这台机器完全超出了我的期待！15秒快速加热真的很实用，早上再也不用等待了。咖啡的口感也很棒，完全不输咖啡店。"</p>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">李</div>
+                        <div class="reviewer-info">
+                            <h4>李女士</h4>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"静音设计真的做得很好！我经常在家办公，之前的咖啡机噪音很大，这台完全不会打扰到我工作。而且操作简单，老人小孩都能轻松使用。"</p>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">王</div>
+                        <div class="reviewer-info">
+                            <h4>王先生</h4>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"性价比超高！之前犹豫了很久要不要买，现在觉得太值了。智能温控确实有效果，每次做出来的咖啡口感都很稳定。强烈推荐！"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品对比区 -->
+    <section class="comparison">
+        <div class="container">
+            <h2 class="section-title">产品对比</h2>
+            <table class="comparison-table fade-in">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th class="model-name">基础版</th>
+                        <th class="model-name featured">Pro版</th>
+                        <th class="model-name">旗舰版</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>价格</td>
+                        <td class="price-cell">¥1,999</td>
+                        <td class="price-cell featured-col">¥2,999</td>
+                        <td class="price-cell">¥4,999</td>
+                    </tr>
+                    <tr>
+                        <td>萃取压力</td>
+                        <td>15 bar</td>
+                        <td class="featured-col">19 bar</td>
+                        <td>20 bar</td>
+                    </tr>
+                    <tr>
+                        <td>加热时间</td>
+                        <td>30秒</td>
+                        <td class="featured-col">15秒</td>
+                        <td>10秒</td>
+                    </tr>
+                    <tr>
+                        <td>智能温控</td>
+                        <td><span class="cross">✕</span></td>
+                        <td class="featured-col"><span class="check">✓</span></td>
+                        <td><span class="check">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>静音设计</td>
+                        <td><span class="cross">✕</span></td>
+                        <td class="featured-col"><span class="check">✓</span></td>
+                        <td><span class="check">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>触控面板</td>
+                        <td>按键式</td>
+                        <td class="featured-col">触控屏</td>
+                        <td>彩色触控屏</td>
+                    </tr>
+                    <tr>
+                        <td>预设配方</td>
+                        <td>3种</td>
+                        <td class="featured-col">8种</td>
+                        <td>15种</td>
+                    </tr>
+                    <tr>
+                        <td>自动清洁</td>
+                        <td><span class="cross">✕</span></td>
+                        <td class="featured-col"><span class="check">✓</span></td>
+                        <td><span class="check">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>奶泡系统</td>
+                        <td>手动</td>
+                        <td class="featured-col">自动</td>
+                        <td>智能奶泡</td>
+                    </tr>
+                    <tr>
+                        <td>水箱容量</td>
+                        <td>1.2L</td>
+                        <td class="featured-col">1.8L</td>
+                        <td>2.0L</td>
+                    </tr>
+                    <tr>
+                        <td>质保期</td>
+                        <td>1年</td>
+                        <td class="featured-col">2年</td>
+                        <td>3年</td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td><button class="buy-btn">购买</button></td>
+                        <td class="featured-col"><button class="buy-btn" onclick="scrollToPurchase()">立即购买</button></td>
+                        <td><button class="buy-btn">购买</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 购买区 -->
+    <section class="purchase" id="purchase">
+        <div class="container">
+            <h2>限时优惠 立即抢购</h2>
+            <div class="price">¥2,999</div>
+            <div class="benefits">
+                <div class="benefit">
+                    <span class="benefit-icon">✓</span>
+                    <span>全国包邮</span>
+                </div>
+                <div class="benefit">
+                    <span class="benefit-icon">✓</span>
+                    <span>30天无理由退换</span>
+                </div>
+                <div class="benefit">
+                    <span class="benefit-icon">✓</span>
+                    <span>2年质保</span>
+                </div>
+                <div class="benefit">
+                    <span class="benefit-icon">✓</span>
+                    <span>赠送咖啡豆</span>
+                </div>
+            </div>
+            <button class="cta-btn">立即购买</button>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2024 智能咖啡机 Pro. 专业咖啡，触手可及。</p>
+    </footer>
+
+    <script>
+        // 滚动动画
+        function handleScrollAnimation() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // 滚动到购买区
+        function scrollToPurchase() {
+            document.getElementById('purchase').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // 监听滚动事件
+        window.addEventListener('scroll', handleScrollAnimation);
+        window.addEventListener('load', handleScrollAnimation);
+    </script>
+</body>
+</html>
